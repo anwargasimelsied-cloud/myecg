@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learn ECG.se - Advanced ECG Education</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: #1d3557; color: #fff; padding: 20px; text-align: center; }
+    nav a { color: #fff; margin: 0 15px; text-decoration: none; font-weight: bold; }
+    nav a:hover { text-decoration: underline; }
+    section { padding: 40px; }
+    h2 { color: #1d3557; }
+    .quiz { background: #f1f1f1; padding: 20px; margin-top: 20px; border-radius: 5px; }
+    .quiz button { background: #457b9d; color: #fff; border: none; padding: 10px; margin-top: 10px; cursor: pointer; }
+    .quiz button:hover { background: #1d3557; }
+    footer { background: #1d3557; color: #fff; text-align: center; padding: 20px; }
+    img { max-width: 600px; display: block; margin: 10px auto; }
+    .lang-switch { margin-top: 10px; }
+    .lang-switch button { margin: 0 5px; padding: 5px 10px; border: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1 id="title">Learn ECG.se</h1>
+  <p id="subtitle">Advanced ECG Education for Doctors</p>
+  <nav>
+    <a href="#background" id="nav-background">Background</a>
+    <a href="#normal" id="nav-normal">Normal ECG</a>
+    <a href="#abnormal" id="nav-abnormal">Abnormal ECG</a>
+    <a href="#axis" id="nav-axis">Cardiac Axis</a>
+    <a href="#infarction" id="nav-infarction">Infarction</a>
+    <a href="#devices" id="nav-devices">Devices</a>
+    <a href="#quiz" id="nav-quiz">Quizzes</a>
+    <a href="#links" id="nav-links">External Links</a>
+    <a href="#contact" id="nav-contact">Contact</a>
+  </nav>
+  <div class="lang-switch">
+    🌐 Language:
+    <button onclick="setLanguage('en')">English</button>
+    <button onclick="setLanguage('ar')">العربية</button>
+    <button onclick="setLanguage('fr')">Français</button>
+    <button onclick="setLanguage('sv')">Svenska</button>
+  </div>
+</header>
+
+<section id="background">
+  <h2 id="background-title"></h2>
+  <p id="background-text"></p>
+</section>
+
+<section id="normal">
+  <h2 id="normal-title"></h2>
+  <p id="normal-text"></p>
+  <img src="https://via.placeholder.com/600x300?text=Normal+ECG" alt="Normal ECG">
+</section>
+
+<section id="abnormal">
+  <h2 id="abnormal-title"></h2>
+  <p id="abnormal-text"></p>
+  <img src="https://via.placeholder.com/600x300?text=Abnormal+ECG" alt="Abnormal ECG">
+</section>
+
+<section id="axis">
+  <h2 id="axis-title"></h2>
+  <p id="axis-text"></p>
+  <ul id="axis-list"></ul>
+  <img src="https://via.placeholder.com/600x300?text=Cardiac+Axis" alt="Cardiac Axis">
+</section>
+
+<section id="infarction">
+  <h2 id="infarction-title"></h2>
+  <p id="infarction-text"></p>
+  <ul id="infarction-list"></ul>
+  <img src="https://via.placeholder.com/600x300?text=Anterior+MI" alt="Anterior MI">
+  <img src="https://via.placeholder.com/600x300?text=Inferior+MI" alt="Inferior MI">
+  <img src="https://via.placeholder.com/600x300?text=Lateral+MI" alt="Lateral MI">
+</section>
+
+<section id="devices">
+  <h2 id="devices-title"></h2>
+  <h3 id="cath-title"></h3>
+  <p id="cath-text"></p>
+  <h3 id="pacemaker-title"></h3>
+  <p id="pacemaker-text"></p>
+  <h3 id="icd-title"></h3>
+  <p id="icd-text"></p>
+  <img src="https://via.placeholder.com/600x300?text=Pacemaker+ECG" alt="Pacemaker ECG">
+  <img src="https://via.placeholder.com/600x300?text=ICD+ECG" alt="ICD ECG">
+</section>
+
+<section id="quiz">
+  <h2 id="quiz-title"></h2>
+  <div class="quiz">
+    <p id="quiz-question"></p>
+    <button id="quiz-a" onclick="checkAnswer('a')"></button><br>
+    <button id="quiz-b" onclick="checkAnswer('b')"></button><br>
+    <button id="quiz-c" onclick="checkAnswer('c')"></button><br>
+    <p id="result"></p>
+    <button onclick="nextQuestion()">➡️ Next Question</button>
+  </div>
+</section>
+
+<section id="links">
+  <h2 id="links-title"></h2>
+  <ul>
+    <li><a href="https://www.escardio.org" target="_blank">European Society of Cardiology</a></li>
+    <li><a href="https://www.ahajournals.org" target="_blank">American Heart Association</a></li>
+    <li><a href="https://litfl.com/ecg-library/" target="_blank">LITFL ECG Library</a></li>
+  </ul>
+</section>
+
+<section id="contact">
+  <h2 id="contact-title"></h2>
+  <p id="contact-text"></p>
+  <p><a href="mailto:anwargasimelsied@gmail.com">anwargasimelsied@gmail.com</a></p>
+</section>
+
+<footer>
+  <p>&copy; 2025 Learn ECG.se</p>
+</footer>
+
+<script>
+const translations = {
+  en: {
+    nav: { background: "Background", normal: "Normal ECG", abnormal: "Abnormal ECG", axis: "Cardiac Axis", infarction: "Infarction", devices: "Devices", quiz: "Quizzes", links: "External Links", contact: "Contact" },
+    background: { title: "Background", text: "Electrocardiography (ECG) is essential for diagnosing cardiac conditions." },
+    normal: { title: "Normal ECG", text: "A normal ECG shows P, QRS, and T waves in expected patterns." },
+    abnormal: { title: "Abnormal ECG", text: "Abnormal ECGs may show arrhythmias, ischemia, or conduction blocks." },
+    axis: { title: "Cardiac Axis", text: "The cardiac axis shows the direction of ventricular depolarization.", list: ["Normal: -30° to +90°", "Left axis: -30° to -90°", "Right axis: +90° to +180°"] },
+    infarction: { title: "Infarction & Coronary Occlusion", text: "ECG changes vary by artery involved.", list: ["LAD: ST elevation V1-V4", "RCA: ST elevation II, III, aVF", "LCX: ST elevation I, aVL, V5-V6"] },
+    devices: { title: "ECG Indications", cath: "Cath Lab", cathText: "STEMI or new LBBB with symptoms.", pacemaker: "Pacemaker", pacemakerText: "Symptomatic bradycardia, AV block.", icd: "ICD", icdText: "VT/VF or EF <35% with arrhythmias." },
+    quiz: { title: "Interactive Quiz" },
+    links: { title: "External Links" },
+    contact: { title: "Contact", text: "For inquiries, email us at:" }
+  },
+  ar: {
+    nav: { background: "الخلفية", normal: "تخطيط القلب الطبيعي", abnormal: "تخطيط القلب غير الطبيعي", axis: "المحور القلبي", infarction: "الاحتشاء", devices: "الأجهزة", quiz: "الاختبارات", links: "روابط خارجية", contact: "اتصل بنا" },
+    background: { title: "الخلفية", text: "تخطيط القلب ضروري لتشخيص أمراض القلب." },
+    normal: { title: "تخطيط القلب الطبيعي", text: "يظهر ECG الطبيعي موجات P و QRS و T." },
+    abnormal: { title: "ECG غير الطبيعي", text: "قد يُظهر عدم انتظام ضربات القلب أو نقص التروية أو الحصار." },
+    axis: { title: "المحور القلبي", text: "يعكس المحور القلبي اتجاه إزالة الاستقطاب البطيني.", list: ["طبيعي: -30° إلى +90°", "انحراف لليسار: -30° إلى -90°", "انحراف لليمين: +90° إلى +180°"] },
+    infarction: { title: "الاحتشاء وانسداد الشرايين", text: "تختلف التغيرات حسب الشريان المصاب.", list: ["LAD: ارتفاع ST في V1-V4", "RCA: ارتفاع ST في II, III, aVF", "LCX: ارتفاع ST في I, aVL, V5-V6"] },
+    devices: { title: "مؤشرات الأجهزة", cath: "المختبر القسطري", cathText: "احتشاء STEMI أو LBBB جديد مع أعراض.", pacemaker: "منظم ضربات القلب", pacemakerText: "بطء القلب العرضي أو حصار أذيني بطيني.", icd: "ICD", icdText: "رجفان بطيني أو EF أقل من 35٪." },
+    quiz: { title: "اختبار تفاعلي" },
+    links: { title: "روابط خارجية" },
+    contact: { title: "اتصل بنا", text: "للاستفسار راسلنا:" }
+  },
+  fr: {
+    nav: { background: "Contexte", normal: "ECG normal", abnormal: "ECG anormal", axis: "Axe cardiaque", infarction: "Infarctus", devices: "Dispositifs", quiz: "Quiz", links: "Liens externes", contact: "Contact" },
+    background: { title: "Contexte", text: "L’ECG est essentiel pour diagnostiquer les maladies cardiaques." },
+    normal: { title: "ECG normal", text: "Un ECG normal montre des ondes P, QRS et T régulières." },
+    abnormal: { title: "ECG anormal", text: "Un ECG anormal peut montrer des arythmies ou une ischémie." },
+    axis: { title: "Axe cardiaque", text: "L’axe indique la dépolarisation ventriculaire.", list: ["Normal : -30° à +90°", "Axe gauche : -30° à -90°", "Axe droit : +90° à +180°"] },
+    infarction: { title: "Infarctus & Occlusion coronaire", text: "Les changements dépendent de l’artère occluse.", list: ["LAD : élévation ST V1-V4", "RCA : élévation ST II, III, aVF", "LCX : élévation ST I, aVL, V5-V6"] },
+    devices: { title: "Indications ECG", cath: "Salle de cathétérisme", cathText: "STEMI ou nouveau BBDG symptomatique.", pacemaker: "Pacemaker", pacemakerText: "Bradycardie symptomatique ou bloc AV.", icd: "DAI", icdText: "TV/FV ou FE <35%." },
+    quiz: { title: "Quiz interactif" },
+    links: { title: "Liens externes" },
+    contact: { title: "Contact", text: "Pour toute demande, contactez-nous :" }
+  },
+  sv: {
+    nav: { background: "Bakgrund", normal: "Normal EKG", abnormal: "Onormalt EKG", axis: "Hjärtaxel", infarction: "Infarkt", devices: "Enheter", quiz: "Quiz", links: "Externa länkar", contact: "Kontakt" },
+    background: { title: "Bakgrund", text: "EKG är viktigt för diagnos av hjärtsjukdomar." },
+    normal: { title: "Normal EKG", text: "Ett normalt EKG visar P-, QRS- och T-vågor." },
+    abnormal: { title: "Onormalt EKG", text: "Onormala EKG kan visa arytmier eller ischemi." },
+    axis: { title: "Hjärtaxel", text: "Hjärtaxeln visar depolarisationens riktning.", list: ["Normal: -30° till +90°", "Vänsteraxel: -30° till -90°", "Högeraxel: +90° till +180°"] },
+    infarction: { title: "Infarkt & Kranskärlsocklusion", text: "EKG-förändringar varierar beroende på artär.", list: ["LAD: ST-höjning V1-V4", "RCA: ST-höjning II, III, aVF", "LCX: ST-höjning I, aVL, V5-V6"] },
+    devices: { title: "Indikationer", cath: "Hjärt-kateterlab", cathText: "STEMI eller ny LBBB med symtom.", pacemaker: "Pacemaker", pacemakerText: "Symtomatisk bradykardi, AV-block.", icd: "ICD", icdText: "VT/VF eller EF <35%." },
+    quiz: { title: "Interaktivt quiz" },
+    links: { title: "Externa länkar" },
+    contact: { title: "Kontakt", text: "För frågor, mejla oss på:" }
+  }
+};
+
+const quizData = {
+  en: [
+    { q: "What does the P wave represent?", a: "a) Ventricular depolarization", b: "b) Atrial depolarization", c: "c) Atrial repolarization", correct: "b" },
+    { q: "Which artery occlusion causes ST elevation in V1-V4?", a: "a) LAD", b: "b) RCA", c: "c) LCX", correct: "a" }
+  ],
+  ar: [
+    { q: "ماذا تمثل موجة P؟", a: "أ) إزالة الاستقطاب البطيني", b: "ب) إزالة الاستقطاب الأذيني", c: "ج) إعادة الاستقطاب الأذيني", correct: "b" },
+    { q: "أي انسداد شرياني يسبب ارتفاع ST في V1-V4؟", a: "أ) LAD", b: "ب) RCA", c: "ج) LCX", correct: "a" }
+  ],
+  fr: [
+    { q: "Que représente l'onde P ?", a: "a) Dépolarisation ventriculaire", b: "b) Dépolarisation auriculaire", c: "c) Repolarisation auriculaire", correct: "b" },
+    { q: "Quelle artère cause une élévation ST en V1-V4 ?", a: "a) LAD", b: "b) RCA", c: "c) LCX", correct: "a" }
+  ],
+  sv: [
+    { q: "Vad representerar P-vågen?", a: "a) Ventrikulär depolarisation", b: "b) Atriell depolarisation", c: "c) Atriell repolarisation", correct: "b" },
+    { q: "Vilken artärocklusion orsakar ST-höjning i V1-V4?", a: "a) LAD", b: "b) RCA", c: "c) LCX", correct: "a" }
+  ]
+};
+
+let currentLang = "en";
+let currentQuestion = 0;
+let score = 0;
+
+function setLanguage(lang) {
+  currentLang = lang;
+  const t = translations[lang];
+  document.getElementById("nav-background").textContent = t.nav.background;
+  document.getElementById("nav-normal").textContent = t.nav.normal;
+  document.getElementById("nav-abnormal").textContent = t.nav.abnormal;
+  document.getElementById("nav-axis").textContent = t.nav.axis;
+  document.getElementById("nav-infarction").textContent = t.nav.infarction;
+  document.getElementById("nav-devices").textContent = t.nav.devices;
+  document.getElementById("nav-quiz").textContent = t.nav.quiz;
+  document.getElementById("nav-links").textContent = t.nav.links;
+  document.getElementById("nav-contact").textContent = t.nav.contact;
+
+  document.getElementById("background-title").textContent = t.background.title;
+  document.getElementById("background-text").textContent = t.background.text;
+  document.getElementById("normal-title").textContent = t.normal.title;
+  document.getElementById("normal-text").textContent = t.normal.text;
+  document.getElementById("abnormal-title").textContent = t.abnormal.title;
+  document.getElementById("abnormal-text").textContent = t.abnormal.text;
+  document.getElementById("axis-title").textContent = t.axis.title;
+  document.getElementById("axis
